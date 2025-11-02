@@ -54,7 +54,7 @@ export default async function AlbumDetail({
       <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
         <div>
           {album.name} by{" "}
-          <Link href={`/author/${album.author_id}`}>{album.author_name}</Link>
+          <Link href={`/author/${album.author_id}`} data-cy="author-link">{album.author_name}</Link>
         </div>
         <div>
           <table className="table">
