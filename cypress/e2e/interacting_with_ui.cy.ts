@@ -1,4 +1,27 @@
 describe('Album Catalog - Interactions', () => {
+  it("goes to zochova website and checks for principal's email on mobile phone", () => {
+    // Arrange
+    cy.visit("https://zochova.sk/");
+    cy.viewport(375, 667);
+    // Act
+    cy.get('#hamburger').click();
+    cy.get('[href="https://zochova.sk/kontakt"]').click();
+    // Assert
+    cy.get('.col-sm-6').should("contain.text", "beniak@zochova.sk");
+  });
+
+  it("goes to zochova website and checks for skolsky psycholog website on mobile", () => {
+    // Arrange
+    cy.visit("https://zochova.sk/");
+    cy.viewport(375, 667);
+    // Act
+    cy.get('#hamburger').click();
+    cy.get('[href="https://zochova.sk"]').first().click();
+    cy.get('[href="skolsky-psycholog"]').first().click({ force: true });
+    // Assert
+    cy.location("pathname").should("equal", "/skolsky-psycholog");
+  });
+
   it('looks for songs when searching via search bar', () => {
     //Arrange
     const searchInput = "test";
